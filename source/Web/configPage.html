@@ -1,0 +1,252 @@
+<meta charset="utf-8" />
+<div id="EmbyAutoAllowConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage page-windowScroll" data-require="emby-button,emby-input,emby-checkbox" data-controller="__plugin/EmbyAutoAllowJs">
+<style>
+#EmbyAutoAllowConfigurationPage .content-primary{max-width:1120px;margin:0 auto;padding:28px 20px 60px;box-sizing:border-box}
+#EmbyAutoAllowConfigurationPage{--ea-line:rgba(128,128,128,.26);--ea-soft:rgba(128,128,128,.065);--ea-accent:#45a85b}
+#EmbyAutoAllowConfigurationPage *{box-sizing:border-box}
+#EmbyAutoAllowConfigurationPage .eaHero{margin:0 0 22px}
+#EmbyAutoAllowConfigurationPage h1{font-size:1.9em;letter-spacing:-.03em;margin:0 0 8px}
+#EmbyAutoAllowConfigurationPage h2{font-size:1.22em;margin:0}
+#EmbyAutoAllowConfigurationPage h3{font-size:1.02em}
+#EmbyAutoAllowConfigurationPage .eaLead{opacity:.68;margin:0;line-height:1.65}
+#EmbyAutoAllowConfigurationPage .eaNav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#EmbyAutoAllowConfigurationPage .eaNav button{padding:8px 14px;border:1px solid var(--ea-line);border-radius:999px;color:inherit;background:transparent;font:inherit;font-size:.88em}
+#EmbyAutoAllowConfigurationPage .eaNav button:hover{border-color:var(--ea-accent);background:rgba(69,168,91,.09)}
+#EmbyAutoAllowConfigurationPage .healthPanel{margin:18px 0;padding:24px;border:1px solid var(--ea-line);border-radius:16px;scroll-margin-top:80px;background:var(--ea-soft)}
+#EmbyAutoAllowConfigurationPage .panelHeading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+#EmbyAutoAllowConfigurationPage .eaBadge{font-size:.75em;border:1px solid var(--ea-line);border-radius:999px;padding:4px 9px;white-space:nowrap;opacity:.75}
+#EmbyAutoAllowConfigurationPage .fieldDescription{line-height:1.65;font-size:.88em;opacity:.7;margin:8px 0 14px}
+#EmbyAutoAllowConfigurationPage .healthActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+#EmbyAutoAllowConfigurationPage button{cursor:pointer}
+#EmbyAutoAllowConfigurationPage button:disabled{cursor:default;opacity:.45}
+#EmbyAutoAllowConfigurationPage .healthActions .raised,#EmbyAutoAllowConfigurationPage .eaSave{margin:0;border-radius:8px;min-height:40px;padding:9px 16px}
+#EmbyAutoAllowConfigurationPage .eaPrimary{background:var(--ea-accent);color:#fff}
+#EmbyAutoAllowConfigurationPage .eaStatus{border-left:3px solid var(--ea-accent);padding:10px 14px;background:rgba(69,168,91,.07);border-radius:0 8px 8px 0;line-height:1.6;white-space:pre-wrap}
+#EmbyAutoAllowConfigurationPage .eaStatus:empty{display:none}
+#EmbyAutoAllowConfigurationPage .runtimeTasks{display:grid;gap:12px;margin:14px 0}
+#EmbyAutoAllowConfigurationPage .runtimeTask{padding:14px;border:1px solid var(--ea-line);border-radius:10px;overflow-wrap:anywhere}
+#EmbyAutoAllowConfigurationPage .runtimeTask h3{margin:0 0 8px}
+#EmbyAutoAllowConfigurationPage .runtimeTask p{margin:6px 0;line-height:1.65;font-size:.88em}
+#EmbyAutoAllowConfigurationPage .runtimeTask progress{width:100%;height:8px;accent-color:var(--ea-accent)}
+#EmbyAutoAllowConfigurationPage #RuntimeSummary[data-state="busy"]{border-left-color:#d99b32;background:rgba(217,155,50,.1)}
+#EmbyAutoAllowConfigurationPage #RuntimeSummary[data-state="unknown"]{border-left-color:#d65d5d;background:rgba(214,93,93,.1)}
+#EmbyAutoAllowConfigurationPage .sectionDetails{border-top:1px solid var(--ea-line);padding-top:14px;margin-top:18px}
+#EmbyAutoAllowConfigurationPage .sectionDetails>summary{cursor:pointer;padding:5px 0;font-weight:600}
+#EmbyAutoAllowConfigurationPage .pickerLabel{display:block;margin:18px 0 6px}
+#EmbyAutoAllowConfigurationPage .libraryPicker{position:relative;border:1px solid var(--ea-line);border-radius:6px;margin-top:6px;overflow:visible}
+#EmbyAutoAllowConfigurationPage .libraryPicker>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;cursor:pointer;padding:11px 16px;list-style:none}
+#EmbyAutoAllowConfigurationPage .libraryPicker>summary>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#EmbyAutoAllowConfigurationPage .libraryPicker>summary::-webkit-details-marker{display:none}
+#EmbyAutoAllowConfigurationPage .pickerArrow{width:10px;height:10px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-5px 2px 0 0;flex-shrink:0}
+#EmbyAutoAllowConfigurationPage .pickerBody{position:absolute;top:calc(100% + 4px);left:-1px;right:-1px;z-index:40;border:1px solid var(--ea-line);border-radius:18px;background:var(--ea-picker-bg,#f5f5f5);box-shadow:0 18px 38px rgba(0,0,0,.22);overflow:hidden}
+#EmbyAutoAllowConfigurationPage .libraryOptions{display:block;max-height:500px;max-height:min(500px,55vh);overflow-y:auto;overscroll-behavior:contain;padding:4px 0}
+#EmbyAutoAllowConfigurationPage .libraryOptions label{display:flex;align-items:center;gap:16px;min-height:50px;padding:7px 26px;cursor:pointer;min-width:0}
+#EmbyAutoAllowConfigurationPage .libraryOptions label:hover,#EmbyAutoAllowConfigurationPage .libraryOptions label:focus-within{background:rgba(128,128,128,.1)}
+#EmbyAutoAllowConfigurationPage .libraryOptions input{margin:0;width:34px;height:34px;accent-color:var(--ea-accent);flex-shrink:0;cursor:pointer}
+#EmbyAutoAllowConfigurationPage .libraryOptions span{overflow-wrap:anywhere;font-size:1em}
+#EmbyAutoAllowConfigurationPage .libraryPolicy{margin-left:auto;white-space:nowrap;opacity:.7;font-size:.8em}
+#EmbyAutoAllowConfigurationPage [hidden]{display:none!important}
+#EmbyAutoAllowConfigurationPage .pickerClear{display:block;width:100%;min-height:62px;margin:0;border:0;background:transparent;color:var(--ea-accent);font:inherit;font-weight:600;cursor:pointer}
+#EmbyAutoAllowConfigurationPage .pickerClear:hover{background:rgba(128,128,128,.08)}
+#EmbyAutoAllowConfigurationPage :is(button,input,summary,a):focus-visible{outline:2px solid var(--ea-accent);outline-offset:3px}
+#EmbyAutoAllowConfigurationPage .healthProgress{width:100%;height:8px;accent-color:var(--ea-accent);margin:8px 0}
+#EmbyAutoAllowConfigurationPage .eaStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+#EmbyAutoAllowConfigurationPage .eaStat{border:1px solid var(--ea-line);border-radius:10px;padding:14px}
+#EmbyAutoAllowConfigurationPage .eaStat span{display:block;font-size:.8em;opacity:.65}
+#EmbyAutoAllowConfigurationPage .eaStat strong{display:block;font-size:1.6em;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+#EmbyAutoAllowConfigurationPage .healthTableWrap{overflow:auto;margin:14px 0}
+#EmbyAutoAllowConfigurationPage .healthTable{width:100%;min-width:690px;border-collapse:collapse;font-size:.88em}
+#EmbyAutoAllowConfigurationPage .healthTable th,#EmbyAutoAllowConfigurationPage .healthTable td{padding:12px 10px;border-bottom:1px solid var(--ea-line);text-align:left;vertical-align:middle}
+#EmbyAutoAllowConfigurationPage .healthTable th{font-weight:500;opacity:.65;white-space:nowrap}
+#EmbyAutoAllowConfigurationPage .healthCountButton{padding:5px 8px;min-width:4.8em;border:1px solid var(--ea-line);border-radius:7px;background:transparent;color:inherit}
+#EmbyAutoAllowConfigurationPage .healthPath{word-break:break-all;max-width:30em}
+#EmbyAutoAllowConfigurationPage .healthIdentity{min-width:16em;max-width:28em;white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+#EmbyAutoAllowConfigurationPage .healthIdentity strong{display:block;font-weight:600}
+#EmbyAutoAllowConfigurationPage .healthIdentity div{opacity:.8}
+#EmbyAutoAllowConfigurationPage select{padding:9px;border:1px solid var(--ea-line);border-radius:7px;background:transparent;color:inherit;max-width:100%}
+#EmbyAutoAllowConfigurationPage select option{color:initial}
+#EmbyAutoAllowConfigurationPage .autoGrid{display:block}
+#EmbyAutoAllowConfigurationPage .inputContainer{margin:18px 0}
+#EmbyAutoAllowConfigurationPage .inputContainer>input{width:100%;max-width:100%;padding:10px;border:1px solid var(--ea-line);border-radius:7px;background:transparent;color:inherit;font:inherit}
+#EmbyAutoAllowConfigurationPage .checkboxContainer{margin:16px 0}
+#EmbyAutoAllowConfigurationPage .checkboxContainer label{display:flex;align-items:center;gap:8px}
+#EmbyAutoAllowConfigurationPage .checkboxContainer input{accent-color:var(--ea-accent)}
+#EmbyAutoAllowConfigurationPage .advancedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#EmbyAutoAllowConfigurationPage .eaSave{border:0;font:inherit}
+#EmbyAutoAllowConfigurationPage #UpdateNotes{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font:inherit;font-size:.88em;line-height:1.7;opacity:.75}
+@media(max-width:760px){#EmbyAutoAllowConfigurationPage .autoGrid{grid-template-columns:1fr}#EmbyAutoAllowConfigurationPage .content-primary{padding:18px 12px 40px}#EmbyAutoAllowConfigurationPage .healthPanel{padding:18px 14px;border-radius:12px}#EmbyAutoAllowConfigurationPage .eaStats{grid-template-columns:repeat(2,minmax(0,1fr))}#EmbyAutoAllowConfigurationPage h1{font-size:1.65em}}
+@media(max-width:420px){#EmbyAutoAllowConfigurationPage .advancedGrid{grid-template-columns:1fr}#EmbyAutoAllowConfigurationPage .libraryOptions label{padding:7px 16px}}
+</style>
+<div data-role="content"><div class="content-primary">
+<header class="eaHero"><h1>媒体封面助手</h1><p class="eaLead">检查缺失，按库补齐，让新入库视频自动完成处理。</p><nav class="eaNav" aria-label="页面分区"><button type="button" data-panel="CompletionPanel">手动补齐</button><button type="button" data-panel="HealthPanel">缺失检查</button><button type="button" data-panel="AutomaticPanel">插件设置</button><button type="button" data-panel="UpdatePanel">插件更新</button></nav></header>
+            <section class="healthPanel" id="RuntimePanel" aria-labelledby="RuntimeTitle">
+                <div class="panelHeading"><h2 id="RuntimeTitle">Emby 当前运行任务</h2><span class="eaBadge">约 3 秒刷新</span></div>
+                <p id="RuntimeSummary" class="eaStatus" role="status" aria-live="polite" data-state="unknown">正在读取运行任务，请先确认状态再重启。</p>
+                <p id="RuntimeUpdated" class="fieldDescription"></p>
+                <p id="RuntimeAutoRestart" class="eaStatus" role="status" aria-live="polite"></p>
+                <div id="RuntimeTasks" class="runtimeTasks"></div>
+                <p id="RuntimeActivities" class="eaStatus"></p>
+                <p class="fieldDescription">显示 Emby 任务接口公开的任务名称、分类、说明、进度和时间，以及本插件能观察到的扫描、刷新与恢复活动。神医未公开的当前视频路径和 ffmpeg 明细无法从这里读取；任务没有提供进度时显示“未提供”。时间标注“首次发现”时，表示开始时间未知，时长仅从发现后计算。重启按钮会重新检查运行状态。</p>
+            </section>
+            <section class="healthPanel" id="CompletionPanel" aria-labelledby="CompletionTitle">
+                <div class="panelHeading"><h2 id="CompletionTitle">手动补齐</h2><span class="eaBadge">联动神医 Pro</span></div>
+                <p class="fieldDescription">点击“开始运行”直接启动神医 Pro 原生补齐计划任务。插件不会读取、修改或恢复神医的媒体库范围；请在神医中保持媒体库全部未选，让其他媒体库的新入库追更也能正常运行。</p>
+                <div class="healthActions">
+                    <button is="emby-button" type="button" id="CompletionStart" class="raised eaPrimary" disabled>运行神医补齐任务</button>
+                </div>
+                <p id="CompletionStatus" class="eaStatus" role="status" aria-live="polite">尚未读取神医状态。</p>
+                <p id="CompletionProgress" class="fieldDescription"></p>
+                <p id="CompletionNotice" class="fieldDescription" role="status" aria-live="polite"></p>
+                <p class="fieldDescription">需安装神医 Pro 3.x。截图、媒体信息和处理范围均使用神医现有设置，本插件只负责启动任务。未启用 Image Capture 时仍可提取媒体信息。停止任务请使用 Emby 的计划任务页面；重启后的精确断点续跑由神医决定。</p>
+            </section>
+
+            <section class="healthPanel" id="PosterRepairPanel" aria-labelledby="PosterRepairTitle">
+                <div class="panelHeading"><h2 id="PosterRepairTitle">异常海报修复</h2><span class="eaBadge">仅替换 Primary</span></div>
+                <p class="fieldDescription">仅检查下方勾选库中的电影，并要求影片已有 TMDB 编号。缓存路径及宽高比无法证明是截图；来源不明的图片必须逐项查看并确认。搜索不到正式海报则保留原图，不刷新元数据或媒体信息，不切换神医模式。需填写插件设置中的 Emby API Key。</p>
+                <label class="pickerLabel" id="PosterRepairPickerLabel">使用 TMDB 的电影媒体库（独立选择）</label>
+                <details class="libraryPicker" id="PosterRepairPicker"><summary aria-labelledby="PosterRepairPickerLabel PosterRepairLibrariesSummary"><span id="PosterRepairLibrariesSummary">请选择媒体库</span><span class="pickerArrow" aria-hidden="true"></span></summary><div class="pickerBody"><div id="PosterRepairLibraries" class="libraryOptions"></div><button type="button" class="pickerClear">不选择</button></div></details>
+                <div class="healthActions"><button type="button" is="emby-button" class="raised" id="PosterRepairSave">保存修复范围</button><button type="button" is="emby-button" class="raised" id="PosterRepairScan">扫描 / 预览</button><button type="button" is="emby-button" class="raised" id="PosterRepairExecute">执行勾选项</button><button type="button" is="emby-button" class="raised" id="PosterRepairCancel">停止</button></div>
+                <p id="PosterRepairStatus" class="eaStatus" role="status" aria-live="polite">尚未读取修复状态。</p>
+                <div class="healthTableWrap"><table class="healthTable"><thead><tr><th>选择 / 确认</th><th>媒体库 / 影片</th><th>当前封面</th><th>正式海报</th><th>证据 / 结果</th></tr></thead><tbody id="PosterRepairRows"></tbody></table></div>
+                <div class="healthActions"><button type="button" id="PosterRepairPrevious">上一页</button><span id="PosterRepairPage"></span><button type="button" id="PosterRepairNext">下一页</button></div>
+                <p class="fieldDescription">每次显示100项，最多保留1000项预览，请按媒体库分批。执行前重新核验库归属、TMDB与原图；本机原图先备份再请求替换。网络回执不确定时不自动重发，需重新扫描核实。可在 Emby 计划任务中设置“异常海报修复：只读预览”的时间，默认无触发器；不自动替换新入库或定时替换。</p>
+            </section>
+            <section class="healthPanel" id="HealthPanel" aria-labelledby="HealthTitle">
+                <div class="panelHeading"><h2 id="HealthTitle">缺失检查</h2><span class="eaBadge">只读检查</span></div>
+                <p class="fieldDescription">只读取 Emby 中已保存的封面和视频流记录。神医 Pro 媒体信息提取任务结束后，自动复查已有扫描报告的相关媒体库，更新数量和明细；也支持从 Emby 计划任务直接运行神医。自动复查不提取视频、不访问 STRM 指向的网盘文件、不切换放行模式。</p>
+                <div class="healthActions">
+                    <button is="emby-button" type="button" id="HealthStart" class="raised">开始完整扫描</button>
+                    <button is="emby-button" type="button" id="HealthResume" class="raised" disabled>继续扫描</button>
+                    <button is="emby-button" type="button" id="HealthCancel" class="raised" disabled>停止扫描</button>
+                </div>
+                <p class="eaStatus" id="HealthStatus" role="status" aria-live="polite">尚未读取扫描状态。</p>
+                <p id="HealthAutoRecheck" class="fieldDescription" role="status" aria-live="polite"></p>
+                <progress id="HealthProgress" class="healthProgress" max="100" value="0"></progress>
+                <p id="HealthProgressText" class="fieldDescription"></p>
+                <div class="eaStats"><div class="eaStat"><span>视频总数</span><strong id="StatTotal">—</strong></div><div class="eaStat"><span>缺少封面</span><strong id="StatImage">—</strong></div><div class="eaStat"><span>缺少媒体信息</span><strong id="StatMedia">—</strong></div><div class="eaStat"><span>两者均缺</span><strong id="StatBoth">—</strong></div></div><div class="healthTableWrap">
+                    <table class="healthTable">
+                        <thead><tr><th>媒体库</th><th>文件总数</th><th>缺少 Primary 图片</th><th>缺少视频媒体流信息</th><th>两者均缺</th><th>状态</th></tr></thead>
+                        <tbody id="HealthLibraries"><tr><td colspan="6">暂无扫描结果。</td></tr></tbody>
+                    </table>
+                </div>
+                <details id="HealthDetails" class="sectionDetails"><summary>缺失文件明细</summary>
+                <div class="healthActions">
+                    <label>媒体库 <select id="HealthLibraryFilter"><option value="">全部媒体库</option></select></label>
+                    <label>缺失类型 <select id="HealthTypeFilter"><option value="all">全部缺失</option><option value="image">缺少图片</option><option value="media">缺少媒体信息</option><option value="both">两者均缺</option></select></label>
+                    <button is="emby-button" type="button" id="HealthLoadIssues" class="raised">查看明细</button>
+                    <button is="emby-button" type="button" id="HealthRecheck" class="raised" disabled>只复查选中媒体库</button>
+                </div>
+                <p id="HealthIssueCount" class="fieldDescription"></p>
+                <div class="healthActions">
+                    <button is="emby-button" type="button" id="HealthPrevious" class="raised" disabled>上一页</button>
+                    <span id="HealthPageNumber">第 1 页</span>
+                    <button is="emby-button" type="button" id="HealthNext" class="raised" disabled>下一页</button>
+                </div>
+                <div class="healthTableWrap">
+                    <table class="healthTable">
+                        <thead><tr><th>媒体库</th><th>完整媒体名称 / 季集</th><th>路径</th><th>Primary 图片</th><th>视频媒体流</th></tr></thead>
+                        <tbody id="HealthIssues"><tr><td colspan="5">请选择统计数字或点击“查看明细”。</td></tr></tbody>
+                    </table>
+                </div>
+                <p class="fieldDescription">“缺少视频媒体流信息”表示 Emby 保存的数据中没有有效视频流，或视频流缺少编码、宽度或高度。每批保存检查结果；Emby 重启后可从已保存批次继续。可单独复查某个媒体库，其他媒体库的报告保留。此版本只检查，不自动修复。</p>
+</details></section>
+
+
+<section class="healthPanel" id="AutomaticPanel"><div class="panelHeading"><h2>插件设置</h2><span class="eaBadge">修改后保存</span></div><div class="autoGrid">            <form class="EmbyAutoAllowForm">
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label><input is="emby-checkbox" type="checkbox" id="ShowInAdvancedMenu" /><span>在高级菜单中显示</span></label>
+                    <div class="fieldDescription">显示控制台侧栏“高级”分组中的媒体封面助手入口。关闭后仍可从“插件 → 媒体封面助手 → 设置”进入并重新开启。修改后保存，重启 Emby 并刷新控制台后生效。</div>
+                </div>
+                <h3>新入库自动处理</h3>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="Enabled" />
+                        <span>启用插件处理</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        控制新视频的自动处理；媒体健康检查独立可用。只有勾选库可以触发临时放行，旧项目请使用“手动补齐”联动神医 Pro。
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <div class="inputLabel inputLabelUnfocused" id="AutomaticPickerLabel">独占模式临时放行媒体库</div>
+                    <details class="libraryPicker" id="AutomaticPicker"><summary aria-labelledby="AutomaticPickerLabel TargetLibrariesSummary" aria-controls="TargetLibraries"><span id="TargetLibrariesSummary">请选择媒体库</span><span class="pickerArrow" aria-hidden="true"></span></summary><div class="pickerBody"><div id="TargetLibraries" class="libraryOptions">正在读取媒体库……</div><button type="button" class="pickerClear">不选择</button></div></details>
+                    <div id="LibraryLoadStatus" class="fieldDescription">
+                        正在读取 Emby 媒体库列表……
+                    </div>
+                    <div class="fieldDescription">
+                        勾选只控制封面处理：临时放行后刷新元数据和图片，用神医截图作为封面，不主动探测媒体信息。所有媒体库的媒体信息统一走神医原生追更；未勾选库及其排队、重试不触发放行。
+                    </div>
+                    <div id="BlockedLibrariesSummary" class="fieldDescription" role="status" aria-live="polite"></div>
+                    <div class="fieldDescription">神医模式是全局开关：临时放行期间，并发的其他库刷新也可能受影响。勾选控制谁触发切换，不是为每个库设置独立模式。</div>
+                    <div class="fieldDescription">勾选库的新入库视频仅在刷新图片、生成截图封面时临时放行；媒体信息统一走神医追更。插件会在追更前清空神医媒体库范围为“全部未勾选”，避免其他库被范围挡住。当前原生追更仅适配已核验的 Pro 3.0.0.56 构建。每个阶段只尝试一次，失败后停止自动重试并在后台保留记录。“手动补齐”只启动神医任务，不修改神医范围。</div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="RefreshImages" />
+                    <span>刷新缺失封面，并纳入完成核对</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        开启后，勾选库有缺失图片时才临时放行，刷新元数据和图片以触发截图封面，关闭远程媒体信息探测；不替换全部元数据和已有图片。之后仍缺媒体信息的项目转交阻止模式下的神医追更。关闭后不执行放行封面阶段，所有库只追更媒体信息，不要求封面。不修改神医自身截图开关。
+                    </div>
+                </div>
+
+<details class="sectionDetails"><summary>高级设置与更新检查</summary>                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="AutoCheckUpdates" />
+                        <span>每天自动检查插件更新</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">默认关闭。仅检查，不自动安装；时间可在“检查媒体封面助手更新”计划任务中调整，修改后请保存。</div>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="EmbyApiKey">Emby API Key（兼容保留）</label>
+                    <input is="emby-input" id="EmbyApiKey" type="password" autocomplete="off" />
+                    <div class="fieldDescription">
+                        当前队列使用 Emby 内部刷新接口，无需填写；已有值保留以兼容旧配置。
+                    </div>
+                </div>
+
+<div class="advancedGrid">                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="DebounceSeconds">合并等待时间（秒）</label>
+                    <input is="emby-input" id="DebounceSeconds" type="number" min="5" max="600" />
+                    <div class="fieldDescription">持续入库时合并为一批，默认 30 秒。</div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="ScanIdleSeconds">扫库结束稳定等待（秒）</label>
+                    <input is="emby-input" id="ScanIdleSeconds" type="number" min="5" max="600" />
+                    <div class="fieldDescription">Emby 扫库结束后再等待一段时间，默认 15 秒。</div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="MaxBatchSize">单批最大项目数</label>
+                    <input is="emby-input" id="MaxBatchSize" type="number" min="1" max="5000" />
+                <div class="fieldDescription">默认 500；新到项目持续保存。勾选库分批临时放行刷新；未勾选库保持阻止并主动提交神医追更。</div>
+                </div>
+
+</div></details>                <div>
+                    <button is="emby-button" type="submit" id="SaveConfiguration" class="eaSave eaPrimary">
+                        <span>保存插件设置</span>
+                    </button>
+                </div>
+            <p id="SaveStatus" role="status" aria-live="polite" class="fieldDescription"></p></form>
+
+</div><details class="sectionDetails"><summary>处理与恢复说明</summary><p class="fieldDescription">勾选库放行只刷新图片；恢复独占阻止并清空神医范围后，所有库的媒体信息统一走原生追更。未勾选库不放行兜底，失败视频不再自动重复。原生队列或提取仍在运行时不切换放行，也不自动重启。只有核对实际数据齐全才完成；旧视频手动补齐只启动神医原生任务，不改动其媒体库范围，任务结束后复查已有报告。</p></details></section>
+            <section class="healthPanel" id="UpdatePanel">
+                <div class="panelHeading"><h2>插件更新</h2><span class="eaBadge">GitHub</span></div>
+                <p id="UpdateVersions">正在读取当前版本……</p>
+                <p id="UpdateMessage" class="fieldDescription"></p>
+                <details class="sectionDetails"><summary>版本更新说明</summary><pre id="UpdateNotes"></pre></details>
+                <div class="checkboxContainer"><label><input is="emby-checkbox" type="checkbox" id="AutoRestartAfterUpdate" disabled /><span>更新后空闲自动重启</span></label></div>
+                <p class="fieldDescription">默认关闭，切换后立即保存。开启后，安装成功便在后台等待已知运行任务、刷新、缺失复查和模式恢复全部结束，连续空闲 30 秒后再次检查并重启；关闭页面仍有效。出现新任务会重置等待。首次从旧版升级到此版仍需先手动重启一次，才能加载此功能。</p>
+                <p id="AutoRestartStatus" class="eaStatus" role="status" aria-live="polite">正在读取自动重启设置……</p>
+                <div class="healthActions"><button is="emby-button" type="button" id="CancelAutoRestart" class="raised" disabled>取消本次自动重启</button></div>
+                <div class="healthActions"><button is="emby-button" type="button" id="CheckUpdate" class="raised">检查更新</button>
+                <button is="emby-button" type="button" id="InstallUpdate" class="raised" disabled>下载安装</button>
+                <button is="emby-button" type="button" id="RestartEmby" class="raised" disabled>重启 Emby</button></div>
+                <p id="RestartStatus" class="fieldDescription" role="status" aria-live="polite"></p>
+                <div id="RestartPrompt" class="eaStatus" hidden><p id="RestartConfirmText"></p><div class="healthActions"><button is="emby-button" type="button" id="ConfirmRestart" class="raised eaPrimary">确定重启</button><button is="emby-button" type="button" id="CancelRestart" class="raised">取消</button></div></div>
+                <p class="fieldDescription">更新源：onedayyer/EmbyAutoAllow。安装前校验文件并备份旧 DLL，配置保留。运行任务不影响下载安装；待生效版本可被更高版本替换，自动重启等待会重新计时。未开启自动重启时仍可使用手动重启按钮。不支持自行重启或任务状态未知时，不会强制重启。这里只核对 Emby 公开任务和插件可观察的活动，不声称覆盖系统全部进程。</p>
+</section>
+</div></div></div>
